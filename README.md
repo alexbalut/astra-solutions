@@ -1,44 +1,15 @@
-# Cindara — marketing site
+# Apple variety demo
 
-Static multi-page marketing website for **Cindara**, a B2B software practice based in Montréal. Domain: [cindara.dev](https://cindara.dev). Practical software for operators — custom tools, integrations, productized tools, and implementation.
+A page for the COEN 330 prototypical network. Upload one photo. The kept model names one of seven varieties, or refuses the photo when it is farther away than every training apple.
 
-**Stack:** HTML, CSS, and JavaScript only. No React, no build step, no npm.
+The page runs in the browser. It uses the encoder and prototypes from the class project: 5 reference images per variety, learning rate 0.001, seed 42. A photo is accepted when its squared Euclidean distance to the nearest prototype is at most 6.319, the farthest training apple.
 
-**Look:** Dark cinematic UI (near-black, white type, ice-blue accent) with full-viewport hero motion and scroll reveals.
-
-## Preview locally
-
-From this directory:
+Open `index.html`, or from this directory:
 
 ```bash
-# Option A — open the file directly
-open index.html   # macOS
-xdg-open index.html   # Linux
-
-# Option B — local server (recommended)
 python3 -m http.server 8080
 ```
 
-Then visit `http://localhost:8080`.
+Then visit `http://127.0.0.1:8080`. JPEG, PNG, and WebP are accepted, up to 8 MB. The Braeburn example on the page is Fruits-360 frame `Braeburn (1).jpg` (Mihai Oltean, CC BY-SA 4.0).
 
-## Pages
-
-| File | Purpose |
-|------|---------|
-| `index.html` | Home — cinematic hero, what we do, tech image band, process, CTA |
-| `services.html` | Custom software, integrations, productized tools, implementation |
-| `about.html` | Montréal B2B shop, values |
-| `contact.html` | Client-side contact form (validate + success UI) |
-| `privacy.html` | Short privacy note (footer only) |
-
-Shared assets: `css/styles.css`, `js/main.js`, `favicon.svg`, `images/`.
-
-## Deploy
-
-Any static host works (GitHub Pages, Netlify, S3, etc.). Point the host at the repo root; `index.html` is the entry.
-
-## Notes
-
-- Contact form does **not** post to a backend; it validates in-browser and shows a success message. Wire it to Formspree, Netlify Forms, or your API when ready.
-- Email `hello@cindara.dev` is the public contact address.
-- Photo credits: see `CREDITS.md`.
+`model/encoder.bin` is the trained convolution encoder with each batch-norm folded into the convolution in front of it. `model/prototypes.bin` holds the seven prototype vectors.

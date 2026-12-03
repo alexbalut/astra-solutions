@@ -1,0 +1,66 @@
+{
+  "model": "prototypical_network",
+  "n_support": 5,
+  "lr": 0.001,
+  "seed": 42,
+  "img_size": 64,
+  "distance": "squared_euclidean",
+  "class_names": [
+    "Braeburn",
+    "Crimson_snow",
+    "Golden",
+    "Granny_smith",
+    "Pink_lady",
+    "Red_Delicious",
+    "Red_Yellow"
+  ],
+  "display_names": [
+    "Braeburn",
+    "Crimson Snow",
+    "Golden",
+    "Granny Smith",
+    "Pink Lady",
+    "Red Delicious",
+    "Red Yellow"
+  ],
+  "threshold": 6.319439888000488,
+  "threshold_rule": "Maximum squared Euclidean distance from a training apple to its nearest prototype. A photo beyond this is not called one of the seven varieties.",
+  "encoder": "data/results/prototypical_encoder.pt",
+  "train_nearest_min": 0.016078291460871696,
+  "train_nearest_median": 0.9528474807739258,
+  "train_nearest_max": 6.319439888000488,
+  "spot_checks": [
+    {
+      "source": "Fruits-360 Test/Banana 2/r1_103.jpg",
+      "nearest": "Granny Smith",
+      "distance": 10.145,
+      "accepted": false
+    },
+    {
+      "source": "Fruits-360 Test/Tomato 1/r0_103.jpg",
+      "nearest": "Red Yellow",
+      "distance": 6.018,
+      "accepted": true
+    },
+    {
+      "source": "Fruits-360 Test/Orange 2/r0_103.jpg",
+      "nearest": "Red Yellow",
+      "distance": 10.259,
+      "accepted": false
+    },
+    {
+      "source": "Fruits-360 Test/Pear 1/r0_103.jpg",
+      "nearest": "Golden",
+      "distance": 3.287,
+      "accepted": true
+    },
+    {
+      "source": "blank white image",
+      "nearest": "Granny Smith",
+      "distance": 19.621,
+      "accepted": false
+    }
+  ],
+  "encoder_file": "model/encoder.bin",
+  "prototypes_file": "model/prototypes.bin"
+}
