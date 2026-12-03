@@ -10,6 +10,6 @@ Open `index.html`, or from this directory:
 python3 -m http.server 8080
 ```
 
-Then visit `http://127.0.0.1:8080`. JPEG, PNG, and WebP are accepted, up to 8 MB. The Braeburn example on the page is Fruits-360 frame `Braeburn (1).jpg` (Mihai Oltean, CC BY-SA 4.0).
+Then visit `http://127.0.0.1:8080`. On a phone, **Take a photo** opens the rear camera. Large phone photos are resized and saved as JPEG in the browser before scoring, and the phone's rotation tag is applied. JPEG, PNG, and WebP up to 16 MB are accepted. The Braeburn example on the page is Fruits-360 frame `Braeburn (1).jpg` (Mihai Oltean, CC BY-SA 4.0).
 
 `model/encoder.bin` is the trained convolution encoder with each batch-norm folded into the convolution in front of it. `model/prototypes.bin` holds the seven prototype vectors.

@@ -38,27 +38,65 @@ h2 {
 }
 
 .drop p {
-  margin: 0.6rem 0 0;
+  margin: 0.75rem 0 0;
 }
 
-label {
-  font-weight: 600;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-input[type="file"] {
-  display: block;
-  margin-top: 0.4rem;
-}
-
-button {
-  margin-top: 0.9rem;
-  font: inherit;
-  color: #1c1915;
-  background: #fff;
-  border: 1px solid #8a8175;
+.action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.1rem;
+  border: 1.5px solid #2f6b4f;
   border-radius: 6px;
-  padding: 0.35rem 0.7rem;
+  background: #fff;
+  color: #2f6b4f;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
+  user-select: none;
+}
+
+.action.primary {
+  background: #2f6b4f;
+  color: #fff;
+}
+
+.action:hover {
+  filter: brightness(0.96);
+}
+
+.action:focus-within {
+  outline: 2px solid #1c1915;
+  outline-offset: 2px;
+}
+
+.action.disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hint {
+  color: #4e473f;
+  font-size: 0.92rem;
 }
 
 .preview {
