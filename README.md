@@ -12,4 +12,4 @@ python3 -m http.server 8080
 
 Then visit `http://127.0.0.1:8080`. The page needs the class server reachable at `/api/predict`. On a phone, **Take a photo** opens the rear camera. Large phone photos are resized and saved as JPEG in the browser before they are sent. JPEG, PNG, and WebP up to 16 MB are accepted. The Braeburn example on the page is Fruits-360 frame `Braeburn (1).jpg` (Mihai Oltean, CC BY-SA 4.0).
 
-The public site forwards `/api/health`, `/api/varieties`, and `/api/predict` to `https://aide-luckily-obedient.ngrok-free.dev`. That address is set in `functions/api/[[path]].js`.
+The public site forwards `/api/health`, `/api/varieties`, and `/api/predict` to `https://aide-luckily-obedient.ngrok-free.dev`. That address is set in `worker/index.js`.
